@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy Birthday ✨</title>
+<meta name="description" content="A little birthday surprise, one scroll at a time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Caveat:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div class="site-loader" id="siteLoader" aria-hidden="true">
+  <div class="loader-heart">
+    <svg viewBox="0 0 32 29" width="40" height="36"><path d="M16 28.5S1 19.6 1 9.9C1 4.9 5 1 9.8 1c2.8 0 5.3 1.4 6.9 3.6C18.3 2.4 20.8 1 23.6 1 28.4 1 32 4.9 32 9.9c0 9.7-15 18.6-15 18.6z"/></svg>
+  </div>
+  <p>loading a few memories<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+</div>
+
+<!-- ============ AMBIENT / CURSOR LAYERS (decorative, JS-driven) ============ -->
+<canvas id="ambientCanvas" aria-hidden="true"></canvas>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- ============ PROGRESS BAR ============ -->
+<div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+<!-- ============ SOUND TOGGLE ============ -->
+<button class="sound-toggle" id="soundToggle" aria-label="Toggle sound" aria-pressed="false">
+  <svg class="icon-on" viewBox="0 0 24 24" width="18" height="18"><path d="M3 10v4h4l5 5V5L7 10H3z"/><path d="M16 8.5a4.5 4.5 0 010 7" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M18.5 6a8 8 0 010 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.7"/></svg>
+  <svg class="icon-off" viewBox="0 0 24 24" width="18" height="18"><path d="M3 10v4h4l5 5V5L7 10H3z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+</button>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-content">
+    <p class="eyebrow reveal-line">a little something for</p>
+    <h1 class="hero-title">
+      <span class="reveal-line">Happy Birthday,</span>
+      <span class="reveal-line hero-name"><span class="js-name">My Love</span></span>
+    </h1>
+    <p class="hero-sub reveal-line">Every scroll is a memory. Every memory is <em>us</em>.</p>
+    <button class="scroll-cue" id="scrollCue" aria-label="Scroll to begin">
+      <span>begin the story</span>
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 4v15M6 13l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ CHAPTER I — WHERE IT BEGAN ============ -->
+  <section class="chapter chapter-one" id="chapter-one">
+    <div class="chapter-label reveal" data-reveal>Chapter I</div>
+    <div class="chapter-one-grid">
+      <div class="chapter-copy" data-reveal>
+        <h2 class="chapter-title">Where It Began</h2>
+        <p>Somewhere between hallway hellos and the walk after class, something quietly became forever.</p>
+        <p>This is a little walk back through it — just for you.</p>
+      </div>
+      <div class="polaroid-hero" data-reveal>
+        <figure class="polaroid polaroid-lg" data-tilt="-4">
+          <div class="polaroid-photo">
+            <img src="assets/memory-01-hallway-selfie.jpg" alt="The two of us, hallway selfie at 10:35am" loading="eager">
+          </div>
+          <figcaption>10:35&nbsp;am, and I already knew it'd be a good day</figcaption>
+          <span class="polaroid-tape"></span>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FULL-BLEED TRANSITION MOMENT ============ -->
+  <section class="banner-moment" data-reveal>
+    <div class="banner-img">
+      <img class="banner-img-bg" src="assets/memory-02-walk-under-trees.jpg" alt="" aria-hidden="true" loading="lazy">
+      <img class="banner-img-main" src="assets/memory-02-walk-under-trees.jpg" alt="Walking together under the trees" loading="lazy">
+    </div>
+    <p class="banner-caption">just two people, walking nowhere in particular</p>
+  </section>
+
+  <!-- ============ CHAPTER II — MEMORY WALL ============ -->
+  <section class="chapter chapter-two" id="memory-wall">
+    <div class="chapter-label reveal" data-reveal>Chapter II</div>
+    <h2 class="chapter-title center" data-reveal>Little Moments, Kept Safe</h2>
+    <p class="chapter-intro center" data-reveal>A few frames I never wanted to lose.</p>
+
+    <div class="polaroid-wall">
+      <div class="thread" aria-hidden="true"></div>
+
+      <figure class="polaroid" data-tilt="-6" data-reveal>
+        <div class="polaroid-photo">
+          <img src="assets/memory-03-hallway-selfie-bw.jpg" alt="Black and white version of our hallway selfie" loading="lazy">
+        </div>
+        <figcaption>same smile, different filter</figcaption>
+        <span class="polaroid-pin"></span>
+      </figure>
+
+      <figure class="polaroid" data-tilt="5" data-reveal>
+        <div class="polaroid-photo">
+          <img src="assets/memory-04-by-the-car.jpg" alt="Standing by the car after class" loading="lazy">
+        </div>
+        <figcaption>waiting for you is my favorite part of the day</figcaption>
+        <span class="polaroid-pin"></span>
+      </figure>
+    </div>
+
+    <!-- Gift box surprise -->
+    <div class="gift-wrap" data-reveal>
+      <p class="gift-hint">psst — there's something hidden here</p>
+      <button class="gift-box" id="giftBox" aria-label="Open a hidden surprise">
+        <svg viewBox="0 0 100 100" width="72" height="72">
+          <rect class="gift-base" x="15" y="42" width="70" height="46" rx="4"/>
+          <rect class="gift-lid" x="10" y="30" width="80" height="16" rx="4"/>
+          <rect class="gift-ribbon-v" x="46" y="30" width="8" height="58"/>
+          <path class="gift-ribbon-bow" d="M50 30c-10-14-28-8-22 4 4 8 16 6 22-4zm0 0c10-14 28-8 22 4-4 8-16 6-22-4z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mini flipbook: "that afternoon by the tree" -->
+    <div class="filmstrip-intro" data-reveal>
+      <p class="chapter-intro center">and then you started posing like nobody was watching</p>
+    </div>
+    <div class="filmstrip" data-reveal>
+      <figure class="film-frame"><img src="assets/memory-05-treepeek-a.jpg" alt="Peeking from behind a tree" loading="lazy"><figcaption>caught you mid-thought</figcaption></figure>
+      <figure class="film-frame"><img src="assets/memory-06-tree-lean.jpg" alt="Leaning against the tree" loading="lazy"><figcaption>lost in your own little world</figcaption></figure>
+      <figure class="film-frame"><img src="assets/memory-07-twirl.jpg" alt="Twirling in the skirt" loading="lazy"><figcaption>main character energy</figcaption></figure>
+      <figure class="film-frame"><img src="assets/memory-08-treepeek-b.jpg" alt="Peeking from behind the tree again" loading="lazy"><figcaption>peekaboo</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ============ THE CINEMATIC SURPRISE ============ -->
+  <section class="cinema" id="the-surprise">
+    <div class="cinema-bg" aria-hidden="true"></div>
+    <canvas class="cinema-motes" id="cinemaMotes" aria-hidden="true"></canvas>
+
+    <div class="cinema-stage" id="cinemaStage">
+      <div class="cinema-intro" id="cinemaIntro">
+        <p class="cinema-eyebrow">✨ One Last Surprise…</p>
+        <p class="cinema-line">This memory means more than words can express ❤️</p>
+        <button class="reveal-btn" id="revealBtn">
+          <span>tap to reveal</span>
+        </button>
+      </div>
+
+      <div class="video-frame" id="videoFrame">
+        <video id="surpriseVideo" playsinline preload="metadata" poster="assets/surprise-poster.jpg">
+          <source src="assets/surprise-video.mp4" type="video/mp4">
+        </video>
+        <div class="video-glow" aria-hidden="true"></div>
+        <button class="video-mute" id="videoMute" aria-label="Mute video">🔊</button>
+        <p class="video-error" id="videoError" hidden>having trouble loading — <button id="videoRetry">tap to retry</button></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINALE ============ -->
+  <section class="finale" id="finale">
+    <canvas class="finale-fx" id="finaleFx" aria-hidden="true"></canvas>
+    <div class="finale-inner">
+
+      <div class="cake-wrap" data-reveal>
+        <p class="make-a-wish" id="makeAWish">make a wish 🎂</p>
+        <svg class="cake" id="cakeSvg" viewBox="0 0 220 200" width="220" height="200">
+          <ellipse class="cake-shadow" cx="110" cy="182" rx="80" ry="10"/>
+          <rect class="cake-plate" x="20" y="168" width="180" height="8" rx="4"/>
+          <rect class="cake-tier2" x="35" y="120" width="150" height="55" rx="6"/>
+          <rect class="cake-tier1" x="55" y="80" width="110" height="48" rx="6"/>
+          <path class="cake-frosting2" d="M35 120q7.5-14 15-0t15-0 15-0t15-0t15-0t15-0t15-0t15-0v8H35z"/>
+          <path class="cake-frosting1" d="M55 80q7-13 14-0t14-0t14-0t14-0t14-0t14-0t14-0v8H55z"/>
+          <g class="sprinkles">
+            <circle cx="70" cy="140" r="2.4"/><circle cx="95" cy="150" r="2.4"/><circle cx="120" cy="142" r="2.4"/>
+            <circle cx="145" cy="152" r="2.4"/><circle cx="165" cy="140" r="2.4"/><circle cx="80" cy="100" r="2.2"/>
+            <circle cx="105" cy="108" r="2.2"/><circle cx="130" cy="100" r="2.2"/><circle cx="150" cy="108" r="2.2"/>
+          </g>
+          <g class="candle candle-1"><rect x="72" y="58" width="6" height="24" rx="2"/><g class="flame"><path d="M75 40c5 6 5 12 0 17-5-5-5-11 0-17z"/></g></g>
+          <g class="candle candle-2"><rect x="107" y="52" width="6" height="30" rx="2"/><g class="flame"><path d="M110 32c5 6 5 12 0 17-5-5-5-11 0-17z"/></g></g>
+          <g class="candle candle-3"><rect x="142" y="58" width="6" height="24" rx="2"/><g class="flame"><path d="M145 40c5 6 5 12 0 17-5-5-5-11 0-17z"/></g></g>
+          <g class="smoke smoke-1"></g><g class="smoke smoke-2"></g><g class="smoke smoke-3"></g>
+        </svg>
+        <button class="blow-btn" id="blowBtn">blow out the candles</button>
+      </div>
+
+      <div class="wish" id="wishText">
+        <p class="wish-line">Another year of <span class="js-name">My Love</span>.</p>
+        <p class="wish-line">Of the laugh that arrives before the joke does.</p>
+        <p class="wish-line">Of quiet walks that somehow felt like the whole point.</p>
+        <p class="wish-line">Of being the safest, softest place in someone's day.</p>
+        <p class="wish-line">Here's to more hallways, more walks, more little moments worth keeping.</p>
+        <p class="wish-line wish-final">Happy Birthday, <span class="js-name">My Love</span>. 🎂❤️</p>
+        <p class="wish-signoff"><span class="js-signoff">Yours, always</span> 🤍</p>
+      </div>
+
+      <button class="replay-btn" id="replayBtn">↻ watch it again from the start</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ GIFT MODAL ============ -->
+<div class="gift-modal" id="giftModal" aria-hidden="true">
+  <div class="gift-modal-backdrop" id="giftBackdrop"></div>
+  <div class="gift-modal-card">
+    <button class="gift-modal-close" id="giftClose" aria-label="Close">✕</button>
+    <p class="gift-note">
+      P.S. — if you found this, it means you actually scroll instead of just skimming, which is very on-brand for you.<br><br>
+      Here's a secret: I started building this more than once, because I kept wanting to add more of "us" to it.<br><br>
+      Happy birthday. 🤍
+    </p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
